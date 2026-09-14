@@ -1,6 +1,8 @@
-import { KpiCardMusic } from "./components/KpiCardMusic";
+import React from "react";
+import { KpiCardMusic } from "./components/KpiCard";
+import { Counter } from "./components/Counter";
 
-export function App() {
+export const App: React.FC = () => {
 
   return (
     <main className="min-h-screen bg-gray-50 p-8">
@@ -33,6 +35,11 @@ export function App() {
             value="3:42 хв"
             change="-4% з минулого року"
           />
+        </section>
+
+        {/* Секція лічильника */}
+        <section className="mt-8">
+          <Counter />
         </section>
       </div>
     </main>
