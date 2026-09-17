@@ -2,6 +2,7 @@ import React from "react";
 import { KpiCardMusic } from "./components/KpiCard";
 import { Counter } from "./components/Counter";
 import { ToggleWidget } from "./components/ToggleWidget";
+import { FilteredList } from "./components/FilteredList";
 
 export const App: React.FC = () => {
 
@@ -42,6 +43,11 @@ export const App: React.FC = () => {
         <section className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           <Counter />
           <ToggleWidget />
+        </section>
+
+        {/* Секція списку треків */}
+        <section className="mt-8">
+          <FilteredList />
         </section>
       </div>
     </main>
