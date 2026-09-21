@@ -13,9 +13,6 @@ export const App: React.FC = () => {
           <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
             Музичний дашборд
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Огляд ключових показників фонотеки
-          </p>
         </header>
 
         {/* Контейнер сітки для карток */}
@@ -43,12 +40,9 @@ export const App: React.FC = () => {
         <section className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           <Counter />
           <ToggleWidget />
-        </section>
-
-        {/* Секція списку треків */}
-        <section className="mt-8">
           <FilteredList />
         </section>
+
       </div>
     </main>
   );
