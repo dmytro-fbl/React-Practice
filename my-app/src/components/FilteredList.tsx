@@ -1,10 +1,5 @@
 import { useState } from "react";
-
-interface Track {
-    id: number;
-    title: string;
-    genre: string;
-}
+import { TrackList, type Track } from "./TrackList";
 
 const TRACK_DATA: Track[] = [
     { id: 1, title: "Blinding Lights", genre: "Pop" },
@@ -50,23 +45,7 @@ export function FilteredList() {
                 </div>
             </div>
 
-            <ul className="divide-y divide-gray-100">
-                {filteredTracks.map((track) => (
-                    <li
-                        key={track.id}
-                        className="py-3 px-2 flex items-center justify-between rounded-xl hover:bg-gray-50/80 transition"
-                    >
-                        <div className="flex items-center gap-3">
-                            <span className="text-xs font-medium text-gray-400 w-4 text-center">
-                                {track.id}
-                            </span>
-                            <span className="text-sm font-medium text-gray-800">
-                                {track.title}
-                            </span>
-                        </div>
-                    </li>
-                ))}
-            </ul>
+            <TrackList tracks={filteredTracks} />
         </div>
     );
 }
