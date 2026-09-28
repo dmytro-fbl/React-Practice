@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { TrackList, type Track } from "./TrackList";
+import { GenreSelect } from "./GenreSelect";
 
 const TRACK_DATA: Track[] = [
     { id: 1, title: "Blinding Lights", genre: "Pop" },
@@ -27,22 +28,11 @@ export function FilteredList() {
                     </p>
                 </div>
 
-                <div className="flex items-center gap-2">
-                    <label htmlFor="genre-select" className="text-xs text-gray-500">
-                        Жанр:
-                    </label>
-                    <select
-                        id="genre-select"
-                        value={selectedGenre}
-                        onChange={(event) => setSelectedGenre(event.target.value)}
-                        className="text-xs font-medium bg-gray-50 border border-gray-200 text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer transition"
-                    >
-                        <option value="All">Усі жанри ({TRACK_DATA.length})</option>
-                        <option value="Pop">Pop</option>
-                        <option value="Rock">Rock</option>
-                        <option value="Hip-Hop">Hip-Hop</option>
-                    </select>
-                </div>
+                <GenreSelect
+                    value={selectedGenre}
+                    onChange={setSelectedGenre}
+                    totalCount={TRACK_DATA.length}
+                />
             </div>
 
             <TrackList tracks={filteredTracks} />
