@@ -1,8 +1,4 @@
-export interface Track {
-    id: number;
-    title: string;
-    genre: string;
-}
+import type { Track } from "../types/track";
 
 interface TrackListProps {
     tracks: Track[];

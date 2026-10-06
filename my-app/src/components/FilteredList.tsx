@@ -1,20 +1,19 @@
 import { useState } from "react";
-import { TrackList, type Track } from "./TrackList";
+import { TrackList } from "./TrackList";
 import { GenreSelect } from "./GenreSelect";
+import { DATA_TRACKS } from "../data/tracks";
+import type { Track } from "../types/track";
 
-const TRACK_DATA: Track[] = [
-    { id: 1, title: "Blinding Lights", genre: "Pop" },
-    { id: 2, title: "Numb", genre: "Rock" },
-    { id: 3, title: "Starboy", genre: "Pop" },
-    { id: 4, title: "In the End", genre: "Rock" },
-    { id: 5, title: "Lose Yourself", genre: "Hip-Hop" },
-];
+interface FilteredListProps {
+    tracks?: Track[];
+}
 
-export function FilteredList() {
+export function FilteredList({ tracks = DATA_TRACKS }: FilteredListProps) {
     const [selectedGenre, setSelectedGenre] = useState<string>("All");
+
     const filteredTracks = selectedGenre === "All"
-        ? TRACK_DATA
-        : TRACK_DATA.filter((track) => track.genre === selectedGenre);
+        ? tracks
+        : tracks.filter((track) => track.genre === selectedGenre);
 
     return (
         <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
@@ -31,7 +30,7 @@ export function FilteredList() {
                 <GenreSelect
                     value={selectedGenre}
                     onChange={setSelectedGenre}
-                    totalCount={TRACK_DATA.length}
+                    totalCount={tracks.length}
                 />
             </div>
 
