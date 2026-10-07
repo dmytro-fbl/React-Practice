@@ -11,6 +11,8 @@ interface FilteredListProps {
 export function FilteredList({ tracks = DATA_TRACKS }: FilteredListProps) {
     const [selectedGenre, setSelectedGenre] = useState<string>("All");
 
+    const genres = Array.from(new Set(tracks.map((track) => track.genre)));
+
     const filteredTracks = selectedGenre === "All"
         ? tracks
         : tracks.filter((track) => track.genre === selectedGenre);
@@ -30,6 +32,7 @@ export function FilteredList({ tracks = DATA_TRACKS }: FilteredListProps) {
                 <GenreSelect
                     value={selectedGenre}
                     onChange={setSelectedGenre}
+                    genres={genres}
                     totalCount={tracks.length}
                 />
             </div>
