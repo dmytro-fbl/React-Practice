@@ -1,11 +1,15 @@
 import React from "react";
-import { DATA_TRACKS } from "./data/tracks";
-import { KpiCardMusic } from "./components/KpiCard";
+import { useTracks } from "./hooks/useTracks";
 import { Counter } from "./components/Counter";
 import { ToggleWidget } from "./components/ToggleWidget";
 import { FilteredList } from "./components/FilteredList";
+import { KpiSection } from "./components/KpiSection";
+import { LoadingSpinner } from "./components/LoadingSpinner";
+import { ErrorMessage } from "./components/ErrorMessage";
 
 export const App: React.FC = () => {
+
+  const { tracks, isLoading, error } = useTracks();
 
   return (
     <main className="min-h-screen bg-gray-50 p-8">
@@ -17,32 +21,21 @@ export const App: React.FC = () => {
         </header>
 
         {/* Контейнер сітки для карток */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <KpiCardMusic
-            title="Усього треків"
-            value={1250}
-            change="+15% за місяць"
-          />
-
-          <KpiCardMusic
-            title="Найпопулярніший трек"
-            value="Don't Worry Be Happy"
-            change="стабільно"
-          />
-
-          <KpiCardMusic
-            title="Середня тривалість треку"
-            value="3:42 хв"
-            change="-4% з минулого року"
-          />
-        </section>
+        <KpiSection tracks={tracks} />
+        {isLoading && <LoadingSpinner />}
+        {error && <ErrorMessage message={error} />}
 
         {/* Секція віджетів та взаємодії */}
-        <section className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Counter />
-          <ToggleWidget />
-          <FilteredList tracks={DATA_TRACKS}/>
-        </section>
+        {!isLoading && !error && (
+          <section className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Counter />
+            <ToggleWidget />
+            <div className="md:col-span-2">
+              <FilteredList tracks={tracks} />
+            </div>
+          </section>
+        )}
+
 
       </div>
     </main>
