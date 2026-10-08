@@ -29,13 +29,13 @@ export function FilteredList({ tracks }: FilteredListProps) {
     })
 
     return (
-        <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm transition">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                 <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-400">
                         Список треків
                     </h3>
-                    <p className="text-sm font-semibold text-gray-900 mt-0.5">
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white mt-0.5">
                         Фільтрація за жанром
                     </p>
                 </div>
@@ -49,14 +49,14 @@ export function FilteredList({ tracks }: FilteredListProps) {
                 />
 
                 <div className="flex items-center gap-2">
-                    <label htmlFor="sort-select" className="text-xs text-gray-500">
+                    <label htmlFor="sort-select" className="text-xs text-gray-500 dark:text-slate-400">
                         Сортувати:
                     </label>
                     <select
                         id="sort-select"
                         value={sortBy}
                         onChange={(e) => setSortBy(e.target.value as "name" | "duration")}
-                        className="text-xs font-medium bg-gray-50 border border-gray-200 text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer transition"
+                        className="text-xs font-medium bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer transition"
                     >
                         <option value="name">За назвою (А-Я)</option>
                         <option value="duration">За тривалістю</option>
