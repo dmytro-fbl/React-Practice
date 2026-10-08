@@ -1,41 +1,72 @@
 import { useState } from "react";
-import { TrackList, type Track } from "./TrackList";
+import { TrackList } from "./TrackList";
 import { GenreSelect } from "./GenreSelect";
+import type { Track } from "../types/track";
 
-const TRACK_DATA: Track[] = [
-    { id: 1, title: "Blinding Lights", genre: "Pop" },
-    { id: 2, title: "Numb", genre: "Rock" },
-    { id: 3, title: "Starboy", genre: "Pop" },
-    { id: 4, title: "In the End", genre: "Rock" },
-    { id: 5, title: "Lose Yourself", genre: "Hip-Hop" },
-];
+interface FilteredListProps {
+    tracks: Track[];
+}
 
-export function FilteredList() {
+export function FilteredList({ tracks }: FilteredListProps) {
     const [selectedGenre, setSelectedGenre] = useState<string>("All");
+
+    const [sortBy, setSortBy] = useState<"name" | "duration">("name");
+
+    const genres = Array.from(new Set(tracks.map((track) => track.primaryGenreName)));
+
+
+
     const filteredTracks = selectedGenre === "All"
-        ? TRACK_DATA
-        : TRACK_DATA.filter((track) => track.genre === selectedGenre);
+        ? tracks
+        : tracks.filter((track) => track.primaryGenreName === selectedGenre)
+        ;
+
+    const sortedTracks = [...filteredTracks].sort((a, b) => {
+        if (sortBy === "name") {
+            return a.trackName.localeCompare(b.trackName);
+        }
+        return a.trackTimeMillis - b.trackTimeMillis;
+    })
 
     return (
-        <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm transition">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                 <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-400">
                         Список треків
                     </h3>
-                    <p className="text-sm font-semibold text-gray-900 mt-0.5">
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white mt-0.5">
                         Фільтрація за жанром
                     </p>
                 </div>
 
-                <GenreSelect
+                <div className="flex flex-wrap items-center gap-3">
+                    <GenreSelect
                     value={selectedGenre}
                     onChange={setSelectedGenre}
-                    totalCount={TRACK_DATA.length}
+                    genres={genres}
+                    totalCount={tracks.length}
                 />
+
+                <div className="flex items-center gap-2">
+                    <label htmlFor="sort-select" className="text-xs text-gray-500 dark:text-slate-400">
+                        Сортувати:
+                    </label>
+                    <select
+                        id="sort-select"
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value as "name" | "duration")}
+                        className="text-xs font-medium bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer transition"
+                    >
+                        <option value="name">За назвою (А-Я)</option>
+                        <option value="duration">За тривалістю</option>
+                    </select>
+                </div>
+                </div>
+                
             </div>
 
-            <TrackList tracks={filteredTracks} />
+            <TrackList tracks={sortedTracks} />
         </div>
     );
 }

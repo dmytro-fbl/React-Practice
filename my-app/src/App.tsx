@@ -1,51 +1,51 @@
-import React from "react";
-import { KpiCardMusic } from "./components/KpiCard";
-import { Counter } from "./components/Counter";
-import { ToggleWidget } from "./components/ToggleWidget";
+import React, { useState } from "react";
+import { useTracks } from "./hooks/useTracks";
+import { ThemeToggle } from "./components/ToggleWidget";
 import { FilteredList } from "./components/FilteredList";
+import { KpiSection } from "./components/KpiSection";
+import { LoadingSpinner } from "./components/LoadingSpinner";
+import { ErrorMessage } from "./components/ErrorMessage";
 
 export const App: React.FC = () => {
+  const { tracks, isLoading, error } = useTracks();
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
 
   return (
-    <main className="min-h-screen bg-gray-50 p-8">
+    <main
+      className={`min-h-screen p-8 transition-colors duration-200 ${
+        isDarkMode ? "dark bg-slate-950 text-slate-100" : "bg-gray-50 text-gray-900"
+      }`}
+    >
       <div className="max-w-5xl mx-auto">
-        <header className="mb-6">
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+        <header className="mb-6 flex items-center justify-between">
+          <h1
+            className={`text-3xl font-extrabold tracking-tight ${
+              isDarkMode ? "text-white" : "text-gray-900"
+            }`}
+          >
             Музичний дашборд
           </h1>
+          <ThemeToggle
+            isDark={isDarkMode}
+            onToggle={() => setIsDarkMode((prev) => !prev)}
+          />
         </header>
 
         {/* Контейнер сітки для карток */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <KpiCardMusic
-            title="Усього треків"
-            value={1250}
-            change="+15% за місяць"
-          />
+        <KpiSection tracks={tracks} />
 
-          <KpiCardMusic
-            title="Найпопулярніший трек"
-            value="Don't Worry Be Happy"
-            change="стабільно"
-          />
+        <div className="mt-8">
+          {isLoading && <LoadingSpinner />}
+          {error && <ErrorMessage message={error} />}
 
-          <KpiCardMusic
-            title="Середня тривалість треку"
-            value="3:42 хв"
-            change="-4% з минулого року"
-          />
-        </section>
-
-        {/* Секція віджетів та взаємодії */}
-        <section className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Counter />
-          <ToggleWidget />
-          <FilteredList />
-        </section>
-
+          {/* Список треків з фільтром та сортуванням */}
+          {!isLoading && !error && (
+            <FilteredList tracks={tracks} />
+          )}
+        </div>
       </div>
     </main>
   );
-}
+};
 
-export default App
+export default App;
