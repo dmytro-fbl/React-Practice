@@ -1,5 +1,9 @@
 export interface Track {
-    id: number;
-    title: string;
-    genre: string;
+    trackId: number;
+    trackName: string;
+    artistName: string;
+    primaryGenreName: string;
+    trackTimeMillis: number;
+    artworkUrl100: string;
+    previewUrl?: string;
 }

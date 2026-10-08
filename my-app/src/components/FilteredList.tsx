@@ -11,11 +11,11 @@ interface FilteredListProps {
 export function FilteredList({ tracks = DATA_TRACKS }: FilteredListProps) {
     const [selectedGenre, setSelectedGenre] = useState<string>("All");
 
-    const genres = Array.from(new Set(tracks.map((track) => track.genre)));
+    const genres = Array.from(new Set(tracks.map((track) => track.primaryGenreName)));
 
     const filteredTracks = selectedGenre === "All"
         ? tracks
-        : tracks.filter((track) => track.genre === selectedGenre);
+        : tracks.filter((track) => track.primaryGenreName === selectedGenre);
 
     return (
         <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">

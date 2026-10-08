@@ -17,15 +17,15 @@ export function TrackList({ tracks }: TrackListProps) {
         <ul className="divide-y divide-gray-100">
             {tracks.map((track) => (
                 <li
-                    key={track.id}
+                    key={track.trackId}
                     className="py-3 px-2 flex items-center justify-between rounded-xl hover:bg-gray-50/80 transition"
                 >
                     <div className="flex items-center gap-3">
                         <span className="text-xs font-medium text-gray-400 w-4 text-center">
-                            {track.id}
+                            {track.trackId}
                         </span>
                         <span className="text-sm font-medium text-gray-800">
-                            {track.title}
+                            {track.trackName}
                         </span>
                     </div>
                 </li>
