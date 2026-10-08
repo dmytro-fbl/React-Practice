@@ -1,21 +1,32 @@
 import { useState } from "react";
 import { TrackList } from "./TrackList";
 import { GenreSelect } from "./GenreSelect";
-import { DATA_TRACKS } from "../data/tracks";
 import type { Track } from "../types/track";
 
 interface FilteredListProps {
-    tracks?: Track[];
+    tracks: Track[];
 }
 
-export function FilteredList({ tracks = DATA_TRACKS }: FilteredListProps) {
+export function FilteredList({ tracks }: FilteredListProps) {
     const [selectedGenre, setSelectedGenre] = useState<string>("All");
+
+    const [sortBy, setSortBy] = useState<"name" | "duration">("name");
 
     const genres = Array.from(new Set(tracks.map((track) => track.primaryGenreName)));
 
+
+
     const filteredTracks = selectedGenre === "All"
         ? tracks
-        : tracks.filter((track) => track.primaryGenreName === selectedGenre);
+        : tracks.filter((track) => track.primaryGenreName === selectedGenre)
+        ;
+
+    const sortedTracks = [...filteredTracks].sort((a, b) => {
+        if (sortBy === "name") {
+            return a.trackName.localeCompare(b.trackName);
+        }
+        return a.trackTimeMillis - b.trackTimeMillis;
+    })
 
     return (
         <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
@@ -29,15 +40,33 @@ export function FilteredList({ tracks = DATA_TRACKS }: FilteredListProps) {
                     </p>
                 </div>
 
-                <GenreSelect
+                <div className="flex flex-wrap items-center gap-3">
+                    <GenreSelect
                     value={selectedGenre}
                     onChange={setSelectedGenre}
                     genres={genres}
                     totalCount={tracks.length}
                 />
+
+                <div className="flex items-center gap-2">
+                    <label htmlFor="sort-select" className="text-xs text-gray-500">
+                        Сортувати:
+                    </label>
+                    <select
+                        id="sort-select"
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value as "name" | "duration")}
+                        className="text-xs font-medium bg-gray-50 border border-gray-200 text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer transition"
+                    >
+                        <option value="name">За назвою (А-Я)</option>
+                        <option value="duration">За тривалістю</option>
+                    </select>
+                </div>
+                </div>
+                
             </div>
 
-            <TrackList tracks={filteredTracks} />
+            <TrackList tracks={sortedTracks} />
         </div>
     );
 }
