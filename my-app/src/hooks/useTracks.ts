@@ -1,38 +1,14 @@
-import { useState, useEffect } from "react";
+import { useFetch } from "./useFetch";
 import type { Track } from "../types/track";
 
-export function useTracks() {
-    const [tracks, setTracks] = useState<Track[]>([]);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
-    const [error, setError] = useState<string | null>(null);
 
-    useEffect(() => {
-        async function fetchTracks(){
-            try{
-                setIsLoading(true);
-                setError(null);
+export function useTracks(term: string = "All", limit: number = 15){
 
-                const responce = await fetch("https://itunes.apple.com/search?term=rock&entity=song&limit=15");
+    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=song&limit=${limit}`;
+    const {data, isLoading, error} = useFetch<{results: Track[]}>(url);
 
-                if(!responce.ok){
-                    throw new Error("Виникла помилка, спробуйте ще раз");
-                }
+    const tracks = data?.results || [];
 
-                const data = await responce.json();
+    return { tracks, isLoading, error};
 
-                setTracks(data.results || []);
-            }catch(err: unknown){
-                setError(err instanceof Error ? err.message : "Невідома помилка");
-            }finally {
-                setIsLoading(false);
-            }
-        }
-
-        fetchTracks();
-        
-    }, [])
-
-    return {
-        tracks, isLoading, error
-    };
 }
