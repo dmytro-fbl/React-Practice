@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useTracks } from "./hooks/useTracks";
 import { useDebounce } from "./hooks/useDebounce";
-import { ThemeToggle } from "./components/ToggleWidget";
+import { ThemeToggle } from "./components/ThemeToggle";
 import { FilteredList } from "./components/FilteredList";
 import { KpiSection } from "./components/KpiSection";
 import { LoadingSpinner } from "./components/LoadingSpinner";
