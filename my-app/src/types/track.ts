@@ -7,4 +7,9 @@ export interface Track {
     trackTimeMillis: number;
     artworkUrl100: string;
     previewUrl?: string;
+    releaseDate?: string;
+    trackPrice?: number;
+    currency?: string;
+    trackViewUrl?: string;
+    country?: string;
 }
