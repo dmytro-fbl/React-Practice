@@ -1,16 +1,16 @@
-import React, { useState } from "react";
+import React from "react";
 import { useTracks } from "../hooks/useTracks";
 import { useDebounce } from "../hooks/useDebounce";
+import { useFilter } from "../hooks/useFilter";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { FilteredList } from "../components/FilteredList";
 import { KpiSection } from "../components/KpiSection";
 import { LoadingSpinner } from "../components/LoadingSpinner";
 import { ErrorMessage } from "../components/ErrorMessage";
-
-import { SearchFilters, DEFAULT_FILTERS, type FilterFormValues } from "../components/SearchFilters";
+import { SearchFilters } from "../components/SearchFilters";
 
 export const DashboardPage: React.FC = () => {
-    const [filters, setFilters] = useState<FilterFormValues>(DEFAULT_FILTERS);
+    const { filters } = useFilter();
 
     const debouncedTerm = useDebounce(filters.term, 400);
 
@@ -28,16 +28,17 @@ export const DashboardPage: React.FC = () => {
                 </h1>
                 <ThemeToggle />
             </header>
-            {/* KPI-картки статистики */}
+
             <KpiSection tracks={tracks} />
-            {/* Панель фільтрів */}
+
             <div className="mt-8">
-                <SearchFilters onFilterChange={setFilters} />
+                <SearchFilters />
             </div>
-            {/* Список треків */}
+
             <div className="mt-6">
                 {isLoading && <LoadingSpinner />}
                 {error && <ErrorMessage message={error} />}
+
                 {!isLoading && !error && tracks.length === 0 && (
                     <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm transition">
                         <p className="text-gray-500 dark:text-slate-400 text-sm">
@@ -45,6 +46,7 @@ export const DashboardPage: React.FC = () => {
                         </p>
                     </div>
                 )}
+
                 {!isLoading && !error && tracks.length > 0 && (
                     <FilteredList tracks={tracks} />
                 )}

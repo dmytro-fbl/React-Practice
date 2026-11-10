@@ -1,47 +1,31 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { useFilter } from "../hooks/useFilter";
+import { DEFAULT_FILTERS, type FilterFormValues } from "../types/filter";
 
-export type DurationFilter = "all" | "short" | "medium" | "long";
+export * from "../types/filter";
 
-export interface FilterFormValues {
-    term: string;
-    limit: number;
-    duration: DurationFilter;
-}
-
-export const DEFAULT_FILTERS: FilterFormValues = {
-    term: "rock",
-    limit: 15,
-    duration: "all",
-};
-
-interface SearchFiltersProps {
-    onFilterChange: (filters: FilterFormValues) => void;
-}
-
-export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
+export function SearchFilters() {
+    const { filters, setFilters, resetFilters } = useFilter();
     const { register, watch, reset, getValues } = useForm<FilterFormValues>({
-        defaultValues: DEFAULT_FILTERS,
+        defaultValues: filters,
+        values: filters, 
     });
-
     useEffect(() => {
         const subscription = watch(() => {
             const current = getValues();
-            onFilterChange({
+            setFilters({
                 term: current.term !== undefined ? current.term : DEFAULT_FILTERS.term,
                 limit: Number(current.limit) || DEFAULT_FILTERS.limit,
                 duration: current.duration || DEFAULT_FILTERS.duration,
             });
         });
-
         return () => subscription.unsubscribe();
-    }, [watch, getValues, onFilterChange]);
-
+    }, [watch, getValues, setFilters]);
     const handleReset = () => {
         reset(DEFAULT_FILTERS);
-        onFilterChange(DEFAULT_FILTERS);
+        resetFilters();
     };
-
     return (
         <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm transition">
             <div className="flex items-center justify-between mb-4">
@@ -56,9 +40,8 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
                     Скинути фільтри
                 </button>
             </div>
-
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {/* 1. Пошуковий запит пісня або виконавець */}
+                {/* Пошуковий запит */}
                 <div className="flex flex-col gap-1">
                     <label className="text-xs font-medium text-gray-600 dark:text-slate-300">
                         Пошук (пісня або виконавець):
@@ -70,8 +53,7 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
                         className="text-sm bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-slate-100 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
                     />
                 </div>
-
-                {/* 2. Фільтр за тривалістю пісні */}
+                {/* Фільтри */}
                 <div className="flex flex-col gap-1">
                     <label className="text-xs font-medium text-gray-600 dark:text-slate-300">
                         Тривалість пісні:
@@ -86,8 +68,6 @@ export function SearchFilters({ onFilterChange }: SearchFiltersProps) {
                         <option value="long">Довгі (понад 5 хв)</option>
                     </select>
                 </div>
-
-                {/* 3. Ліміт кількості треків */}
                 <div className="flex flex-col gap-1">
                     <label className="text-xs font-medium text-gray-600 dark:text-slate-300">
                         Кількість результатів:
