@@ -1,0 +1,54 @@
+import React, { useState } from "react";
+import { useTracks } from "../hooks/useTracks";
+import { useDebounce } from "../hooks/useDebounce";
+import { ThemeToggle } from "../components/ThemeToggle";
+import { FilteredList } from "../components/FilteredList";
+import { KpiSection } from "../components/KpiSection";
+import { LoadingSpinner } from "../components/LoadingSpinner";
+import { ErrorMessage } from "../components/ErrorMessage";
+
+import { SearchFilters, DEFAULT_FILTERS, type FilterFormValues } from "../components/SearchFilters";
+
+export const DashboardPage: React.FC = () => {
+    const [filters, setFilters] = useState<FilterFormValues>(DEFAULT_FILTERS);
+
+    const debouncedTerm = useDebounce(filters.term, 400);
+
+    const { tracks, isLoading, error } = useTracks(
+        debouncedTerm,
+        filters.limit,
+        filters.duration
+    );
+
+    return (
+        <div className="max-w-5xl mx-auto">
+            <header className="mb-6 flex items-center justify-between">
+                <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                    Музичний дашборд
+                </h1>
+                <ThemeToggle />
+            </header>
+            {/* KPI-картки статистики */}
+            <KpiSection tracks={tracks} />
+            {/* Панель фільтрів */}
+            <div className="mt-8">
+                <SearchFilters onFilterChange={setFilters} />
+            </div>
+            {/* Список треків */}
+            <div className="mt-6">
+                {isLoading && <LoadingSpinner />}
+                {error && <ErrorMessage message={error} />}
+                {!isLoading && !error && tracks.length === 0 && (
+                    <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm transition">
+                        <p className="text-gray-500 dark:text-slate-400 text-sm">
+                            За вашим запитом треків не знайдено. Спробуйте змінити пошуковий запит або скинути фільтри.
+                        </p>
+                    </div>
+                )}
+                {!isLoading && !error && tracks.length > 0 && (
+                    <FilteredList tracks={tracks} />
+                )}
+            </div>
+        </div>
+    );
+};
