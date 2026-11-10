@@ -1,38 +1,30 @@
-import { useState, useEffect } from "react";
+import { useFetch } from "./useFetch";
 import type { Track } from "../types/track";
+import type { DurationFilter } from "../components/SearchFilters";
 
-export function useTracks() {
-    const [tracks, setTracks] = useState<Track[]>([]);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
-    const [error, setError] = useState<string | null>(null);
+export function useTracks(
+    term: string = "rock",
+    limit: number = 15,
+    duration: DurationFilter = "all"
+) {
+    const safeTerm = term.trim() || "rock";
+    const fetchLimit = duration === "all" ? limit : Math.min(Math.max(limit * 3, 30), 100);
+    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(safeTerm)}&entity=song&limit=${fetchLimit}`;
+    
+    const { data, isLoading, error } = useFetch<{ results: Track[] }>(url);
 
-    useEffect(() => {
-        async function fetchTracks(){
-            try{
-                setIsLoading(true);
-                setError(null);
+    const rawTracks = data?.results || [];
 
-                const responce = await fetch("https://itunes.apple.com/search?term=rock&entity=song&limit=15");
+    const tracks = rawTracks
+        .filter((track) => {
+            if (duration === "all" || !track.trackTimeMillis) return true;
+            const minutes = track.trackTimeMillis / 60000;
+            if (duration === "short") return minutes < 3;
+            if (duration === "medium") return minutes >= 3 && minutes <= 5;
+            if (duration === "long") return minutes > 5;
+            return true;
+        })
+        .slice(0, limit);
 
-                if(!responce.ok){
-                    throw new Error("Виникла помилка, спробуйте ще раз");
-                }
-
-                const data = await responce.json();
-
-                setTracks(data.results || []);
-            }catch(err: unknown){
-                setError(err instanceof Error ? err.message : "Невідома помилка");
-            }finally {
-                setIsLoading(false);
-            }
-        }
-
-        fetchTracks();
-        
-    }, [])
-
-    return {
-        tracks, isLoading, error
-    };
+    return { tracks, isLoading, error };
 }

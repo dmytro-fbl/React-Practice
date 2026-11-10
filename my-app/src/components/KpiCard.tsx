@@ -1,11 +1,10 @@
-export interface MusicStatProps {
+export interface KpiCardProps {
     title: string;
     value: string | number;
     change: string;
 }
 
-
-export function KpiCardMusic({ title, value, change }: MusicStatProps) {
+export function KpiCard({ title, value, change }: KpiCardProps) {
     return (
         <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-400">
