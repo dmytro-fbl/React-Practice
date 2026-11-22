@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 import { useTracks } from "../hooks/useTracks";
 import { useDebounce } from "../hooks/useDebounce";
 import { useAppSelector } from "../store";
@@ -8,9 +9,11 @@ import { KpiSection } from "../components/KpiSection";
 import { LoadingSpinner } from "../components/LoadingSpinner";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { SearchFilters } from "../components/SearchFilters";
+import { Heart } from "lucide-react";
 
 export const DashboardPage: React.FC = () => {
     const filters = useAppSelector((state) => state.filters.values);
+    const favoritesCount = useAppSelector((state) => state.favorites.items.length);
 
     const debouncedTerm = useDebounce(filters.term, 400);
 
@@ -27,6 +30,23 @@ export const DashboardPage: React.FC = () => {
                     Музичний дашборд
                 </h1>
                 <ThemeToggle />
+
+                <div className="flex items-center gap-3">
+                    {/* Кнопка переходу на сторінку "Обране" */}
+                    <Link
+                        to="/favorites"
+                        className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-700 transition cursor-pointer shadow-xs"
+                    >
+                        <Heart className={`w-3.5 h-3.5 ${favoritesCount > 0 ? "fill-red-500 text-red-500" : "text-gray-400"}`} />
+                        <span>Обране</span>
+                        {favoritesCount > 0 && (
+                            <span className="px-1.5 py-0.2 bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 text-xs font-bold rounded-full">
+                                {favoritesCount}
+                            </span>
+                        )}
+                    </Link>
+                    <ThemeToggle />
+                </div>
             </header>
 
             <KpiSection tracks={tracks} />

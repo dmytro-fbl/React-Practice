@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import { DashboardPage } from "./pages/DashboardPage";
 import { TrackDetailPage } from "./pages/TrackDetailPage";
 import { useAppSelector } from "./store";
+import { FavoritesPage } from "./pages/FavoritesPage";
 
 
 export const App: React.FC = () => {
@@ -16,6 +17,7 @@ export const App: React.FC = () => {
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/track/:id" element={<TrackDetailPage />} />
+          <Route path="/favorites" element={<FavoritesPage />} />
           <Route path="*" element={<Navigate to="/" replace />}/>
         </Routes>
       </main>
