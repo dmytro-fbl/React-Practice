@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-export interface ThemeSlice{
+export interface ThemeState{
     isDark: boolean;
 }
 
