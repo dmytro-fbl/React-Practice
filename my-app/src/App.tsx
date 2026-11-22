@@ -1,12 +1,13 @@
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import { DashboardPage } from "./pages/DashboardPage";
 import { TrackDetailPage } from "./pages/TrackDetailPage";
-import { useTheme } from "./hooks/useTheme";
+import { useAppSelector } from "./store";
+import { FavoritesPage } from "./pages/FavoritesPage";
 
 
 export const App: React.FC = () => {
-  const { isDark } = useTheme();
+  const isDark = useAppSelector((state) => state.theme.isDark);
   return (
     <BrowserRouter>
       <main
@@ -16,6 +17,8 @@ export const App: React.FC = () => {
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/track/:id" element={<TrackDetailPage />} />
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="*" element={<Navigate to="/" replace />}/>
         </Routes>
       </main>
     </BrowserRouter>
