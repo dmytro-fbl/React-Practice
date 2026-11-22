@@ -1,30 +1,35 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { useFilter } from "../hooks/useFilter";
+import { useAppSelector } from "../store";
+import { setFilters, resetFilters } from "../store/slices/filterSlice";
 import { DEFAULT_FILTERS, type FilterFormValues } from "../types/filter";
+import { useDispatch } from "react-redux";
 
 export * from "../types/filter";
 
 export function SearchFilters() {
-    const { filters, setFilters, resetFilters } = useFilter();
+    const filters = useAppSelector((state) => state.filters.values);
+    const dispatch = useDispatch();
+    
     const { register, watch, reset, getValues } = useForm<FilterFormValues>({
         defaultValues: filters,
         values: filters, 
     });
+
     useEffect(() => {
         const subscription = watch(() => {
             const current = getValues();
-            setFilters({
+            dispatch(setFilters({
                 term: current.term !== undefined ? current.term : DEFAULT_FILTERS.term,
                 limit: Number(current.limit) || DEFAULT_FILTERS.limit,
                 duration: current.duration || DEFAULT_FILTERS.duration,
-            });
+            }));
         });
         return () => subscription.unsubscribe();
-    }, [watch, getValues, setFilters]);
+    }, [watch, getValues, dispatch]);
     const handleReset = () => {
         reset(DEFAULT_FILTERS);
-        resetFilters();
+        dispatch(resetFilters());
     };
     return (
         <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm transition">

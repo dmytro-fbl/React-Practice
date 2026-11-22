@@ -1,7 +1,7 @@
 import React from "react";
 import { useTracks } from "../hooks/useTracks";
 import { useDebounce } from "../hooks/useDebounce";
-import { useFilter } from "../hooks/useFilter";
+import { useAppSelector } from "../store";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { FilteredList } from "../components/FilteredList";
 import { KpiSection } from "../components/KpiSection";
@@ -10,7 +10,7 @@ import { ErrorMessage } from "../components/ErrorMessage";
 import { SearchFilters } from "../components/SearchFilters";
 
 export const DashboardPage: React.FC = () => {
-    const { filters } = useFilter();
+    const filters = useAppSelector((state) => state.filters.values);
 
     const debouncedTerm = useDebounce(filters.term, 400);
 

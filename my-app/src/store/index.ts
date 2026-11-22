@@ -7,7 +7,7 @@ import favoritesReducer from "./slices/favoritesSlice";
 export const store = configureStore({
     reducer:{
         theme: themeReducer,
-        filter: filterReducer,
+        filters: filterReducer,
         favorites: favoritesReducer,
     },
 });

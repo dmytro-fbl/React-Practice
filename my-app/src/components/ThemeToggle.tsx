@@ -1,12 +1,15 @@
-import { useTheme } from "../hooks/useTheme";
+import { useAppDispatch, useAppSelector } from "../store";
+import { toggleTheme } from "../store/slices/themeSlice";
 
 export function ThemeToggle() {
-    const { isDark, toggleTheme } = useTheme();
+    const isDark = useAppSelector((state) => state.theme.isDark);
+
+    const dispatch = useAppDispatch();
 
     return (
         <button
             type="button"
-            onClick={toggleTheme}
+            onClick={() => dispatch(toggleTheme())}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer border ${
                 isDark
                     ? "bg-slate-800 border-slate-700 text-yellow-400 hover:bg-slate-700 shadow-sm"
