@@ -9,6 +9,7 @@ import { KpiSection } from "../components/KpiSection";
 import { LoadingSpinner } from "../components/LoadingSpinner";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { SearchFilters } from "../components/SearchFilters";
+import { GenreChartWidget } from "../components/GenreChartWidget";
 import { Heart } from "lucide-react";
 
 export const DashboardPage: React.FC = () => {
@@ -53,6 +54,12 @@ export const DashboardPage: React.FC = () => {
             <div className="mt-8">
                 <SearchFilters />
             </div>
+
+            {!isLoading && !error && tracks.length > 0 && (
+                <div className="mt-8">
+                    <GenreChartWidget tracks={tracks} />
+                </div>
+            )}
 
             <div className="mt-6">
                 {isLoading && <LoadingSpinner />}

@@ -3,12 +3,14 @@ import { useDispatch, useSelector, type TypedUseSelectorHook } from "react-redux
 import themeReducer from "./slices/themeSlice";
 import filterReducer from "./slices/filterSlice";
 import favoritesReducer from "./slices/favoritesSlice";
+import chartReducer from "./slices/chartSlice"
 
 export const store = configureStore({
     reducer:{
         theme: themeReducer,
         filters: filterReducer,
         favorites: favoritesReducer,
+        chart: chartReducer,
     },
 });
 

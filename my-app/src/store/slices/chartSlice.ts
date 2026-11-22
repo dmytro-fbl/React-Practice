@@ -1,5 +1,4 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { payloadSearcher } from "recharts/types/chart/SunburstChart";
 
 export type ChartType = "bar" | "line" | "pie";
 
