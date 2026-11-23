@@ -3,6 +3,8 @@ import { Link } from "react-router";
 import { useTracks } from "../hooks/useTracks";
 import { useDebounce } from "../hooks/useDebounce";
 import { useAppSelector } from "../store";
+import { selectFilters } from "../store/slices/filterSlice";
+import { selectFavoritesCount } from "../store/slices/favoritesSlice";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { FilteredList } from "../components/FilteredList";
 import { KpiSection } from "../components/KpiSection";
@@ -13,8 +15,8 @@ import { GenreChartWidget } from "../components/GenreChartWidget";
 import { Heart } from "lucide-react";
 
 export const DashboardPage: React.FC = () => {
-    const filters = useAppSelector((state) => state.filters.values);
-    const favoritesCount = useAppSelector((state) => state.favorites.items.length);
+    const filters = useAppSelector(selectFilters);
+    const favoritesCount = useAppSelector(selectFavoritesCount);
 
     const debouncedTerm = useDebounce(filters.term, 400);
 

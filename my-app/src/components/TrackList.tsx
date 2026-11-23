@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import type { Track } from "../types/track";
 import { formatTime } from "../utils/formatTime";
 import { useAppDispatch, useAppSelector } from "../store";
-import { toggleFavorite } from "../store/slices/favoritesSlice";
+import { toggleFavorite, selectFavorites } from "../store/slices/favoritesSlice";
 import { Heart } from "lucide-react";
 
 interface TrackListProps {
@@ -10,7 +10,7 @@ interface TrackListProps {
 }
 
 export function TrackList({ tracks }: TrackListProps) {
-    const favorites = useAppSelector((state) => state.favorites.items);
+    const favorites = useAppSelector(selectFavorites);
     const dispatch = useAppDispatch();
 
     return (

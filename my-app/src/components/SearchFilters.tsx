@@ -1,15 +1,14 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { useAppSelector } from "../store";
-import { setFilters, resetFilters } from "../store/slices/filterSlice";
+import { useAppSelector, useAppDispatch } from "../store";
+import { setFilters, resetFilters, selectFilters } from "../store/slices/filterSlice";
 import { DEFAULT_FILTERS, type FilterFormValues } from "../types/filter";
-import { useDispatch } from "react-redux";
 
 export * from "../types/filter";
 
 export function SearchFilters() {
-    const filters = useAppSelector((state) => state.filters.values);
-    const dispatch = useDispatch();
+    const filters = useAppSelector(selectFilters);
+    const dispatch = useAppDispatch();
     
     const { register, watch, reset, getValues } = useForm<FilterFormValues>({
         defaultValues: filters,

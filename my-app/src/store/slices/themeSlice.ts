@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import type { RootState } from "../index";
 
 export interface ThemeState {
     isDark: boolean;
@@ -19,4 +20,7 @@ export const themeSlice = createSlice({
 });
 
 export const { toggleTheme } = themeSlice.actions;
+
+export const selectIsDark = (state: RootState) => state.theme.isDark;
+
 export default themeSlice.reducer;

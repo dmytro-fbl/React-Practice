@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { Track } from "../../types/track";
+import type { RootState } from "../index";
 
 export interface FavoriteState {
     items: Track[];
@@ -27,4 +28,8 @@ export const favoritesSlice = createSlice({
 });
 
 export const { toggleFavorite } = favoritesSlice.actions;
+
+export const selectFavorites = (state: RootState) => state.favorites.items;
+export const selectFavoritesCount = (state: RootState) => state.favorites.items.length;
+
 export default favoritesSlice.reducer;

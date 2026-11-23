@@ -5,7 +5,7 @@ import { formatTime } from "../utils/formatTime";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { LoadingSpinner } from "../components/LoadingSpinner";
 import { useAppDispatch, useAppSelector } from "../store";
-import { toggleFavorite } from "../store/slices/favoritesSlice";
+import { toggleFavorite, selectFavorites } from "../store/slices/favoritesSlice";
 import { NotFoundPage } from "./NotFoundPage";
 import { Heart, ArrowLeft, ExternalLink } from "lucide-react";
 
@@ -13,7 +13,7 @@ export const TrackDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { track, isLoading, isNotFound } = useTrackDetail(id);
 
-  const favorites = useAppSelector((state) => state.favorites.items);
+  const favorites = useAppSelector(selectFavorites);
   const dispatch = useAppDispatch();
 
   if (isNotFound) {

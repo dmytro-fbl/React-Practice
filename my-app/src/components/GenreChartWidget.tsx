@@ -1,7 +1,7 @@
 import type { Track } from "../types/track";
 import { useAppDispatch, useAppSelector } from "../store";
-
-import { setChartType } from "../store/slices/chartSlice";
+import { setChartType, selectChartType } from "../store/slices/chartSlice";
+import { selectIsDark } from "../store/slices/themeSlice";
 
 import { BarChart3, LineChart as LineChartIcon, PieChart as PieChartIcon } from "lucide-react";
 import {
@@ -35,8 +35,8 @@ const COLORS = [
 ]
 
 export function GenreChartWidget({tracks}: GenreChartWidgetProps){
-    const chartType = useAppSelector((state) => state.chart.type);
-    const isDark = useAppSelector((state) => state.theme.isDark);
+    const chartType = useAppSelector(selectChartType);
+    const isDark = useAppSelector(selectIsDark);
     const dispatch = useAppDispatch();
 
     const genereCounts = tracks.reduce<Record<string, number>>((acc, track) => {

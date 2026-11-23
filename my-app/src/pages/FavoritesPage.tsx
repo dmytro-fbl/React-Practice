@@ -1,12 +1,13 @@
 import React from "react";
 import { Link } from "react-router";
 import { useAppSelector } from "../store";
+import { selectFavorites } from "../store/slices/favoritesSlice";
 import { TrackList } from "../components/TrackList";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { ArrowLeft, Heart } from "lucide-react";
 
 export const FavoritesPage: React.FC = () => {
-    const favorites = useAppSelector((state) => state.favorites.items);
+    const favorites = useAppSelector(selectFavorites);
 
     return(
         <div className="max-w-5xl mx-auto">

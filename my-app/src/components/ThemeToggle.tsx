@@ -1,9 +1,9 @@
 import { useAppDispatch, useAppSelector } from "../store";
-import { toggleTheme } from "../store/slices/themeSlice";
+import { toggleTheme, selectIsDark } from "../store/slices/themeSlice";
 import { Sun, Moon } from "lucide-react";
 
 export function ThemeToggle() {
-    const isDark = useAppSelector((state) => state.theme.isDark);
+    const isDark = useAppSelector(selectIsDark);
     const dispatch = useAppDispatch();
 
     return (

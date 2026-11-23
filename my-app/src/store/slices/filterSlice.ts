@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { DEFAULT_FILTERS, type FilterFormValues } from "../../types/filter";
+import type { RootState } from "../index";
 
 export interface FilterState {
     values: FilterFormValues;
@@ -22,6 +23,8 @@ export const filterSlice = createSlice({
     },
 });
 
-export const { setFilters, resetFilters} = filterSlice.actions;
+export const { setFilters, resetFilters } = filterSlice.actions;
+
+export const selectFilters = (state: RootState) => state.filters.values;
 
 export default filterSlice.reducer;

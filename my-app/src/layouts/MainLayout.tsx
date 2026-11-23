@@ -1,9 +1,10 @@
 import React, { useEffect } from "react";
 import { Outlet } from "react-router";
 import { useAppSelector } from "../store";
+import { selectIsDark } from "../store/slices/themeSlice";
 
 export const MainLayout: React.FC = () => {
-  const isDark = useAppSelector((state) => state.theme.isDark);
+  const isDark = useAppSelector(selectIsDark);
 
   useEffect(() => {
     const root = document.getElementById("root");
