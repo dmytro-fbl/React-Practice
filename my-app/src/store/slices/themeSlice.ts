@@ -5,7 +5,7 @@ export interface ThemeState {
 }
 
 const initialState: ThemeState = {
-    isDark: localStorage.getItem("app_theme") === "dark",
+    isDark: false,
 };
 
 export const themeSlice = createSlice({
@@ -14,16 +14,6 @@ export const themeSlice = createSlice({
     reducers: {
         toggleTheme: (state) => {
             state.isDark = !state.isDark;
-            localStorage.setItem("app_theme", state.isDark ? "dark" : "light");
-
-            const root = document.getElementById("root");
-            if (root) {
-                if (state.isDark) {
-                    root.classList.add("dark");
-                } else {
-                    root.classList.remove("dark");
-                }
-            }
         },
     },
 });
