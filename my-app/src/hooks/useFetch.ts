@@ -1,11 +1,19 @@
 import { useState, useEffect } from "react";
 
-export function useFetch<T>(url: string) {
+export function useFetch<T>(url: string | null) {
     const [data, setData] = useState<T | null>(null);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [isLoading, setIsLoading] = useState<boolean>(Boolean(url));
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
+        if (!url) {
+            setIsLoading(false);
+            setData(null);
+            setError(null);
+            return;
+        }
+
+        const targetUrl = url;
         const controller = new AbortController();
 
         async function fetchData() {
@@ -13,7 +21,7 @@ export function useFetch<T>(url: string) {
                 setIsLoading(true);
                 setError(null);
 
-                const response = await fetch(url, { signal: controller.signal });
+                const response = await fetch(targetUrl, { signal: controller.signal });
 
                 if (!response.ok) {
                     throw new Error("Виникла помилка під час завантаження даних");

@@ -1,24 +1,25 @@
 import React from "react";
 import { useParams, Link } from "react-router";
-import { useFetch } from "../hooks/useFetch";
-import type { Track } from "../types/track";
+import { useTrackDetail } from "../hooks/useTrackDetail";
 import { formatTime } from "../utils/formatTime";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { LoadingSpinner } from "../components/LoadingSpinner";
 import { useAppDispatch, useAppSelector } from "../store";
 import { toggleFavorite } from "../store/slices/favoritesSlice";
-import { Heart, ArrowLeft, ExternalLink, Search } from "lucide-react";
+import { NotFoundPage } from "./NotFoundPage";
+import { Heart, ArrowLeft, ExternalLink } from "lucide-react";
 
 export const TrackDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const { track, isLoading, isNotFound } = useTrackDetail(id);
 
   const favorites = useAppSelector((state) => state.favorites.items);
   const dispatch = useAppDispatch();
 
-  const url = id ? `https://itunes.apple.com/lookup?id=${id}` : "";
-  const { data, isLoading, error } = useFetch<{ resultCount: number; results: Track[] }>(url);
+  if (isNotFound) {
+    return <NotFoundPage />;
+  }
 
-  const track = data?.results?.[0];
   const isFav = track ? favorites.some((fav) => fav.trackId === track.trackId) : false;
 
   return (
@@ -36,28 +37,7 @@ export const TrackDetailPage: React.FC = () => {
 
       {isLoading && <LoadingSpinner />}
 
-      {!isLoading && (error || !track) && (
-        <div className="p-10 text-center bg-white dark:bg-slate-900 rounded-3xl border border-gray-200 dark:border-slate-800 shadow-sm">
-          <div className="flex justify-center mb-3">
-            <Search className="w-10 h-10 text-gray-400" />
-          </div>
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-            Трек не знайдено
-          </h2>
-          <p className="text-sm text-gray-500 dark:text-slate-400 mt-2 max-w-md mx-auto">
-            За вказаним ID ({id}) інформації в каталозі не знайдено або адреса введена неправильно.
-          </p>
-          <Link
-            to="/"
-            className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-sm transition"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Повернутися на головну
-          </Link>
-        </div>
-      )}
-
-      {!isLoading && track && (
+      {track && (
         <article className="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-gray-200 dark:border-slate-800 shadow-sm transition">
           <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
             <img
