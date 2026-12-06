@@ -10,12 +10,24 @@ import {
   PURGE,
   REGISTER,
 } from "redux-persist";
-import storage from "redux-persist/lib/storage";
+
 
 import themeReducer from "./slices/themeSlice";
 import filterReducer from "./slices/filterSlice";
 import favoritesReducer from "./slices/favoritesSlice";
 import chartReducer from "./slices/chartSlice";
+
+const storage = {
+  getItem: (key: string) => Promise.resolve(localStorage.getItem(key)),
+  setItem: (key: string, value: string) => {
+    localStorage.setItem(key, value);
+    return Promise.resolve();
+  },
+  removeItem: (key: string) => {
+    localStorage.removeItem(key);
+    return Promise.resolve();
+  },
+};
 
 const rootReducer = combineReducers({
   theme: themeReducer,
