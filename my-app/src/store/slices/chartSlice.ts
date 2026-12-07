@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { RootState } from "../index";
 
 export type ChartType = "bar" | "line" | "pie";
 
@@ -20,5 +21,9 @@ export const chartSlice = createSlice({
     },
 });
 
-export const {setChartType} = chartSlice.actions;
+export const { setChartType } = chartSlice.actions;
+
+
+export const selectChartType = (state: RootState) => state.chart.type;
+
 export default chartSlice.reducer;

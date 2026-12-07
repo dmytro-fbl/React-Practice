@@ -1,11 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
+import type { RootState } from "../index";
 
-export interface ThemeState{
+export interface ThemeState {
     isDark: boolean;
 }
 
 const initialState: ThemeState = {
-    isDark: localStorage.getItem("app_theme") === "dark",
+    isDark: false,
 };
 
 export const themeSlice = createSlice({
@@ -14,17 +15,12 @@ export const themeSlice = createSlice({
     reducers: {
         toggleTheme: (state) => {
             state.isDark = !state.isDark;
-
-            localStorage.setItem("app_theme", state.isDark ? "dark": "light");
-            if(state.isDark){
-                document.documentElement.classList.add("dark");
-            }else{
-                document.documentElement.classList.remove("dark");
-            }
         },
     },
 });
 
 export const { toggleTheme } = themeSlice.actions;
+
+export const selectIsDark = (state: RootState) => state.theme.isDark;
 
 export default themeSlice.reducer;

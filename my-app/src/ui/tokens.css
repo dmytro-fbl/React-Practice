@@ -1,0 +1,83 @@
+:root {
+  --neutral-h: 220;
+  --neutral-s: 14%;
+
+  --primary-h: 239;
+  --primary-s: 84%;
+
+  --danger-h: 0;
+  --danger-s: 80%;
+
+  --success-h: 160;
+  --success-s: 84%;
+
+  --color-bg: hsl(var(--neutral-h) var(--neutral-s) 98%);
+  --color-surface: hsl(var(--neutral-h) var(--neutral-s) 100%);
+  --color-surface-hover: hsl(var(--neutral-h) var(--neutral-s) 95%);
+  --color-surface-muted: hsl(var(--neutral-h) var(--neutral-s) 94%);
+  --color-border: hsl(var(--neutral-h) var(--neutral-s) 89%);
+
+  --color-text-primary: hsl(var(--neutral-h) var(--neutral-s) 11%);
+  --color-text-secondary: hsl(var(--neutral-h) var(--neutral-s) 27%);
+  --color-text-muted: hsl(var(--neutral-h) var(--neutral-s) 46%);
+
+  --color-primary: hsl(var(--primary-h) var(--primary-s) 56%);
+  --color-primary-hover: hsl(var(--primary-h) var(--primary-s) 48%);
+  --color-primary-soft: hsl(var(--primary-h) var(--primary-s) 96%);
+  --color-primary-text: hsl(var(--primary-h) var(--primary-s) 48%);
+
+  --color-danger: hsl(var(--danger-h) var(--danger-s) 52%);
+  --color-danger-hover: hsl(var(--danger-h) var(--danger-s) 45%);
+  --color-danger-soft: hsl(var(--danger-h) var(--danger-s) 96%);
+  --color-danger-text: hsl(var(--danger-h) var(--danger-s) 50%);
+
+  --color-success: hsl(var(--success-h) var(--success-s) 36%);
+  --color-success-soft: hsl(var(--success-h) var(--success-s) 95%);
+  --color-success-text: hsl(var(--success-h) var(--success-s) 34%);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px 0 hsl(var(--neutral-h) var(--neutral-s) 10% / 6%);
+  --shadow-md: 0 4px 12px -2px hsl(var(--neutral-h) var(--neutral-s) 10% / 10%);
+
+  --spacing-card: 1.5rem;
+  --spacing-section: 1.5rem;
+}
+
+.dark {
+  --neutral-h: 222;
+  --neutral-s: 36%;
+
+  --color-bg: hsl(var(--neutral-h) var(--neutral-s) 6%);
+  --color-surface: hsl(var(--neutral-h) var(--neutral-s) 11%);
+  --color-surface-hover: hsl(var(--neutral-h) var(--neutral-s) 17%);
+  --color-surface-muted: hsl(var(--neutral-h) var(--neutral-s) 16%);
+  --color-border: hsl(var(--neutral-h) var(--neutral-s) 20%);
+
+  --color-text-primary: hsl(var(--neutral-h) 25% 95%);
+  --color-text-secondary: hsl(var(--neutral-h) 20% 80%);
+  --color-text-muted: hsl(var(--neutral-h) 18% 62%);
+
+  --color-primary: hsl(var(--primary-h) var(--primary-s) 64%);
+  --color-primary-hover: hsl(var(--primary-h) var(--primary-s) 70%);
+  --color-primary-soft: hsl(var(--primary-h) var(--primary-s) 60% / 18%);
+  --color-primary-text: hsl(var(--primary-h) var(--primary-s) 74%);
+
+  --color-danger: hsl(var(--danger-h) var(--danger-s) 60%);
+  --color-danger-hover: hsl(var(--danger-h) var(--danger-s) 68%);
+  --color-danger-soft: hsl(var(--danger-h) var(--danger-s) 55% / 18%);
+  --color-danger-text: hsl(var(--danger-h) var(--danger-s) 70%);
+
+  --color-success: hsl(var(--success-h) var(--success-s) 52%);
+  --color-success-soft: hsl(var(--success-h) var(--success-s) 45% / 18%);
+  --color-success-text: hsl(var(--success-h) var(--success-s) 64%);
+
+  --shadow-sm: 0 1px 2px 0 hsl(var(--neutral-h) 50% 2% / 40%);
+  --shadow-md: 0 4px 14px -2px hsl(var(--neutral-h) 50% 2% / 55%);
+}
