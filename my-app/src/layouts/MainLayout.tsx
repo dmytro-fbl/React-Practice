@@ -9,20 +9,12 @@ export const MainLayout: React.FC = () => {
   useEffect(() => {
     const root = document.getElementById("root");
     if (root) {
-      if (isDark) {
-        root.classList.add("dark");
-      } else {
-        root.classList.remove("dark");
-      }
+      root.classList.toggle("dark", isDark);
     }
   }, [isDark]);
 
   return (
-    <main
-      className={`min-h-screen p-8 transition-colors duration-200 ${
-        isDark ? "dark bg-slate-950 text-slate-100" : "bg-gray-50 text-gray-900"
-      }`}
-    >
+    <main className="min-h-screen p-8 bg-bg text-text-primary font-sans transition-colors duration-200">
       <Outlet />
     </main>
   );
