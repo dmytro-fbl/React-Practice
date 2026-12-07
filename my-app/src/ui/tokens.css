@@ -1,93 +1,83 @@
-/* БАЗОВІ КОЛЬОРИ*/
-:root{
-    --palette-white: #ffffff;
-  --palette-gray-50: #f9fafb;
-  --palette-gray-100: #f3f4f6;
-  --palette-gray-200: #e5e7eb;
-  --palette-gray-400: #9ca3af;
-  --palette-gray-500: #6b7280;
-  --palette-gray-700: #374151;
-  --palette-gray-900: #111827;
-  --palette-slate-100: #f1f5f9;
-  --palette-slate-300: #cbd5e1;
-  --palette-slate-400: #94a3b8;
-  --palette-slate-700: #334155;
-  --palette-slate-800: #1e293b;
-  --palette-slate-900: #0f172a;
-  --palette-slate-950: #020617;
-  --palette-indigo-400: #818cf8;
-  --palette-indigo-500: #6366f1;
-  --palette-indigo-600: #4f46e5;
-  --palette-indigo-700: #4338ca;
-  --palette-indigo-50: #eef2ff;
-  --palette-indigo-950: rgba(30, 27, 75, 0.6);
-  --palette-red-50: #fef2f2;
-  --palette-red-400: #f87171;
-  --palette-red-500: #ef4444;
-  --palette-red-600: #dc2626;
-  --palette-red-950: rgba(69, 10, 10, 0.5);
-  --palette-emerald-50: #ecfdf5;
-  --palette-emerald-400: #34d399;
-  --palette-emerald-600: #059669;
-  --palette-emerald-950: rgba(2, 44, 34, 0.5);
+:root {
+  --neutral-h: 220;
+  --neutral-s: 14%;
 
-  /* СВІТЛА ТЕМА*/
-  --color-bg: var(--palette-gray-50);
-  --color-surface: var(--palette-white);
-  --color-surface-hover: var(--palette-gray-100);
-  --color-surface-muted: var(--palette-gray-100);
-  --color-border: var(--palette-gray-200);
-  --color-text-primary: var(--palette-gray-900);
-  --color-text-secondary: var(--palette-gray-700);
-  --color-text-muted: var(--palette-gray-500);
-  --color-primary: var(--palette-indigo-600);
-  --color-primary-hover: var(--palette-indigo-700);
-  --color-primary-soft: var(--palette-indigo-50);
-  --color-primary-text: var(--palette-indigo-700);
-  --color-danger: var(--palette-red-600);
-  --color-danger-hover: var(--palette-red-500);
-  --color-danger-soft: var(--palette-red-50);
-  --color-danger-text: var(--palette-red-600);
-  --color-success: var(--palette-emerald-600);
-  --color-success-soft: var(--palette-emerald-50);
-  --color-success-text: var(--palette-emerald-600);
+  --primary-h: 239;
+  --primary-s: 84%;
 
-  /* СТИЛІ ТЕКСТУ, ТІНІ ВІДСТУПИ РАДІУСИ */
+  --danger-h: 0;
+  --danger-s: 80%;
+
+  --success-h: 160;
+  --success-s: 84%;
+
+  --color-bg: hsl(var(--neutral-h) var(--neutral-s) 98%);
+  --color-surface: hsl(var(--neutral-h) var(--neutral-s) 100%);
+  --color-surface-hover: hsl(var(--neutral-h) var(--neutral-s) 95%);
+  --color-surface-muted: hsl(var(--neutral-h) var(--neutral-s) 94%);
+  --color-border: hsl(var(--neutral-h) var(--neutral-s) 89%);
+
+  --color-text-primary: hsl(var(--neutral-h) var(--neutral-s) 11%);
+  --color-text-secondary: hsl(var(--neutral-h) var(--neutral-s) 27%);
+  --color-text-muted: hsl(var(--neutral-h) var(--neutral-s) 46%);
+
+  --color-primary: hsl(var(--primary-h) var(--primary-s) 56%);
+  --color-primary-hover: hsl(var(--primary-h) var(--primary-s) 48%);
+  --color-primary-soft: hsl(var(--primary-h) var(--primary-s) 96%);
+  --color-primary-text: hsl(var(--primary-h) var(--primary-s) 48%);
+
+  --color-danger: hsl(var(--danger-h) var(--danger-s) 52%);
+  --color-danger-hover: hsl(var(--danger-h) var(--danger-s) 45%);
+  --color-danger-soft: hsl(var(--danger-h) var(--danger-s) 96%);
+  --color-danger-text: hsl(var(--danger-h) var(--danger-s) 50%);
+
+  --color-success: hsl(var(--success-h) var(--success-s) 36%);
+  --color-success-soft: hsl(var(--success-h) var(--success-s) 95%);
+  --color-success-text: hsl(var(--success-h) var(--success-s) 34%);
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --radius-sm: 0.5rem;    /* 8px */
-  --radius-md: 0.75rem;   /* 12px кнопки, інпути */
-  --radius-lg: 1rem;      /* 16px стандартні картки */
-  --radius-xl: 1.5rem;    /* 24px великі картки/секції */
-  --radius-full: 9999px;  
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.08);
-  --spacing-card: 1.5rem;      /* 24px внутрішній відступ картки */
-  --spacing-section: 1.5rem;   /* 24px відступ між блоками */
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px 0 hsl(var(--neutral-h) var(--neutral-s) 10% / 6%);
+  --shadow-md: 0 4px 12px -2px hsl(var(--neutral-h) var(--neutral-s) 10% / 10%);
+
+  --spacing-card: 1.5rem;
+  --spacing-section: 1.5rem;
 }
-  /* ТЕМНА ТЕМА*/
+
 .dark {
-  --color-bg: var(--palette-slate-950);
-  --color-surface: var(--palette-slate-900);
-  --color-surface-hover: var(--palette-slate-800);
-  --color-surface-muted: var(--palette-slate-800);
-  --color-border: var(--palette-slate-800);
-  --color-text-primary: var(--palette-slate-100);
-  --color-text-secondary: var(--palette-slate-300);
-  --color-text-muted: var(--palette-slate-400);
-  --color-primary: var(--palette-indigo-500);
-  --color-primary-hover: var(--palette-indigo-400);
-  --color-primary-soft: var(--palette-indigo-950);
-  --color-primary-text: var(--palette-indigo-400);
-  --color-danger: var(--palette-red-500);
-  --color-danger-hover: var(--palette-red-400);
-  --color-danger-soft: var(--palette-red-950);
-  --color-danger-text: var(--palette-red-400);
-  --color-success: var(--palette-emerald-400);
-  --color-success-soft: var(--palette-emerald-950);
-  --color-success-text: var(--palette-emerald-400);
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+  --neutral-h: 222;
+  --neutral-s: 36%;
+
+  --color-bg: hsl(var(--neutral-h) var(--neutral-s) 6%);
+  --color-surface: hsl(var(--neutral-h) var(--neutral-s) 11%);
+  --color-surface-hover: hsl(var(--neutral-h) var(--neutral-s) 17%);
+  --color-surface-muted: hsl(var(--neutral-h) var(--neutral-s) 16%);
+  --color-border: hsl(var(--neutral-h) var(--neutral-s) 20%);
+
+  --color-text-primary: hsl(var(--neutral-h) 25% 95%);
+  --color-text-secondary: hsl(var(--neutral-h) 20% 80%);
+  --color-text-muted: hsl(var(--neutral-h) 18% 62%);
+
+  --color-primary: hsl(var(--primary-h) var(--primary-s) 64%);
+  --color-primary-hover: hsl(var(--primary-h) var(--primary-s) 70%);
+  --color-primary-soft: hsl(var(--primary-h) var(--primary-s) 60% / 18%);
+  --color-primary-text: hsl(var(--primary-h) var(--primary-s) 74%);
+
+  --color-danger: hsl(var(--danger-h) var(--danger-s) 60%);
+  --color-danger-hover: hsl(var(--danger-h) var(--danger-s) 68%);
+  --color-danger-soft: hsl(var(--danger-h) var(--danger-s) 55% / 18%);
+  --color-danger-text: hsl(var(--danger-h) var(--danger-s) 70%);
+
+  --color-success: hsl(var(--success-h) var(--success-s) 52%);
+  --color-success-soft: hsl(var(--success-h) var(--success-s) 45% / 18%);
+  --color-success-text: hsl(var(--success-h) var(--success-s) 64%);
+
+  --shadow-sm: 0 1px 2px 0 hsl(var(--neutral-h) 50% 2% / 40%);
+  --shadow-md: 0 4px 14px -2px hsl(var(--neutral-h) 50% 2% / 55%);
 }
-
-
